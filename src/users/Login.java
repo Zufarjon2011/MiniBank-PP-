@@ -11,17 +11,18 @@ public class Login {
     String path1 = "D:\\Zufar's stuff\\MiniBank\\users_info_login_pass.txt";
     String path2 = "D:\\Zufar's stuff\\MiniBank\\users_info_balance.txt";
     String path3 = "D:\\Zufar's stuff\\MiniBank\\users_info_name_age.txt";
+    public static int index;
 
     //arraylists to save information
     ArrayList<String> login_pass = new ArrayList<>();
     ArrayList<String> name_age = new ArrayList<>();
-    ArrayList<Double> balance = new ArrayList<>();
+    public static ArrayList<Double> balance = new ArrayList<>();
     
     //user infos
-    private String User_name;
-    private String User_age;
-    private String User_id;
-    private double User_balance;
+    private static String User_name;
+    private static String User_age;
+    private static String User_id;
+    private static double User_balance;
 
     public void login_reader(){
         try(BufferedReader reader = new BufferedReader(new FileReader(path1))){
@@ -75,6 +76,7 @@ public class Login {
                     User_id = login_pass.get(i);
                     
                     User_balance = balance.get(i / 2);
+                    index = i / 2;
                 }
                 break;
             }
@@ -87,24 +89,20 @@ public class Login {
             System.out.println("Wrong Password or Login!");
         }
     }
+
     
     //getters
-    public String getUser_name(){
+    public static String getUser_name(){
         return User_name;
     }
-    public String getUser_age(){
+    public static String getUser_age(){
         return User_age;
     }
-    public String getUser_id(){
+    public static String getUser_id(){
         return User_id;
     }
-    public Double getUser_balance(){
+    public static Double getUser_balance(){
         return User_balance;
     }
 
-    public void show(){
-        System.out.println(login_pass);
-        System.out.println(name_age);
-        System.out.println(balance);
-    }
 }

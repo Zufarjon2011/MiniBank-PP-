@@ -1,3 +1,4 @@
+import transaction.Deposit;
 import users.Login;
 import users.Registration;
 
@@ -6,11 +7,12 @@ class Main{
 
         Registration registration = new Registration();
         Login login = new Login();
-
-
         login.login_reader();
         login.login_start();
-        login.show();
+
+        Deposit.run();
+        Deposit.deposit();
+
 
     }
 }
