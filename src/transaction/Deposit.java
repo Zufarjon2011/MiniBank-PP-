@@ -39,6 +39,7 @@ public class Deposit {
 
         if(amount > bank_money.get(0)){
             System.out.println("Unable To Deposit Such Big Numbers!");
+            System.out.println(bank_money.get(0));
         }else {
             User_balance += amount;
             Login.balance.set(Login.index, User_balance);

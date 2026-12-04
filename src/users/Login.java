@@ -2,6 +2,7 @@ package users;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -14,8 +15,8 @@ public class Login {
     public static int index;
 
     //arraylists to save information
-    ArrayList<String> login_pass = new ArrayList<>();
-    ArrayList<String> name_age = new ArrayList<>();
+    public static ArrayList<String> login_pass = new ArrayList<>();
+    public static ArrayList<String> name_age = new ArrayList<>();
     public static ArrayList<Double> balance = new ArrayList<>();
     
     //user infos
@@ -87,6 +88,16 @@ public class Login {
         }
         else {
             System.out.println("Wrong Password or Login!");
+        }
+    }
+
+    public static void update(){
+        try(FileWriter writer = new FileWriter("D:\\Zufar's stuff\\MiniBank\\users_info_balance.txt")){
+            for(double balances : Login.balance){
+                writer.write(balances + "\n");
+            }
+        }catch (Exception e){
+            System.out.println("ERROR WHILE READING A FILE!");
         }
     }
 
