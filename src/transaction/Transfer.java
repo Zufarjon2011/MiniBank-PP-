@@ -18,7 +18,7 @@ public class Transfer {
         System.out.print("Enter Amount to Transfer: ");
         double amount = scanner.nextDouble();
 
-        if(amount > User_balance){
+        if(amount > User_balance || amount < 0){
             System.out.println("INSUFFICIENT FUNDS!");
         }else {
             User_balance -= amount;
@@ -26,7 +26,6 @@ public class Transfer {
 
             Login.balance.set(Login.index, User_balance);
             Login.balance.set(receiverIndex, balance + amount);
-
             Login.update();
         }
 

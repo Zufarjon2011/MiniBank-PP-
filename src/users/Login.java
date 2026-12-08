@@ -1,5 +1,7 @@
 package users;
 
+import transaction.Withdraw;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -113,7 +115,7 @@ public class Login {
         return User_id;
     }
     public static Double getUser_balance(){
-        return User_balance;
+        return balance.get(index);
     }
 
 }

@@ -1,5 +1,6 @@
 import transaction.Deposit;
 import transaction.Transfer;
+import transaction.Withdraw;
 import users.Login;
 import users.Registration;
 
@@ -10,9 +11,6 @@ class Main{
         Registration registration = new Registration();
         Login login = new Login();
 
-//        registration.register();
-//        registration.register_run();
-
         System.out.println();
 
         login.login_reader();
@@ -20,11 +18,8 @@ class Main{
 
         System.out.println();
 
-        Deposit.run();
-        Deposit.deposit();
+        Withdraw.start();
 
-        System.out.println();
 
-        Transfer.start();
     }
 }

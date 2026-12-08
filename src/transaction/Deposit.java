@@ -34,13 +34,14 @@ public class Deposit {
 
         System.out.print("Enter Amount to Deposit: ");
         double amount = scanner.nextDouble();
-        money_GOT -= amount;
-        bank_money.set(0, money_GOT);
 
-        if(amount > bank_money.get(0)){
+        if(amount > bank_money.get(0) || amount < 0){
             System.out.println("Unable To Deposit Such Big Numbers!");
             System.out.println(bank_money.get(0));
         }else {
+            money_GOT -= amount;
+            bank_money.set(0, money_GOT);
+
             User_balance += amount;
             Login.balance.set(Login.index, User_balance);
             try(FileWriter writer = new FileWriter("D:\\Zufar's stuff\\MiniBank\\users_info_balance.txt")){
