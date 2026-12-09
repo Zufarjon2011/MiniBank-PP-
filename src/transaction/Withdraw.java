@@ -23,7 +23,7 @@ public class Withdraw {
         System.out.println("!BALANCE!");
         System.out.println(Login.getUser_balance());
 
-        System.out.println("Enter Amount To Withdraw: ");
+        System.out.print("Enter Amount To Withdraw: ");
         double amount = scanner.nextDouble();
 
         if(amount > Login.getUser_balance() || amount < 0){
@@ -34,12 +34,13 @@ public class Withdraw {
             user_cash += cash_amount;
             Login.balance.set(Login.index, balance_after);
 
-            System.out.println("Balance Before--->" + Login.getUser_balance() + amount);
-            System.out.println("Balance After--->" + balance_after);
-            System.out.println(Login.balance.get(Login.index));
+            System.out.println("SUCCESSFULLY WITHDRAWN " + cash_amount);
 
             Login.update();
             create();
+            updatecash();
+
+            History_tracker.withdraw_track(Login.getUser_balance(), amount);
         }
     }
 

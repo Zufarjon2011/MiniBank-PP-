@@ -58,6 +58,9 @@ public class Deposit {
             }catch (Exception e){
                 System.out.println("ERROR WHILE READING A FILE!");
             }
+
+            //history tracking
+            History_tracker.deposit_track(Login.getUser_balance(), amount);
         }
 
     }

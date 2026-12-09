@@ -58,7 +58,7 @@ public class Login {
         }
     }
 
-    public void login_start(){
+    public boolean login_start(){
 
         Scanner scanner = new Scanner(System.in);
         boolean success = false;
@@ -91,6 +91,7 @@ public class Login {
         else {
             System.out.println("Wrong Password or Login!");
         }
+        return success;
     }
 
     public static void update(){
@@ -101,6 +102,11 @@ public class Login {
         }catch (Exception e){
             System.out.println("ERROR WHILE READING A FILE!");
         }
+    }
+
+    public boolean authenticate() {
+        login_reader();
+        return login_start();
     }
 
     

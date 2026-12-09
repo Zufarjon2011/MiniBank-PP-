@@ -27,6 +27,8 @@ public class Transfer {
             Login.balance.set(Login.index, User_balance);
             Login.balance.set(receiverIndex, balance + amount);
             Login.update();
+
+            History_tracker.transfer_track(Login.getUser_balance(), amount, to_id);
         }
 
 
